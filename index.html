@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AimForge — Pro Gaming &amp; Gear Tuning Hub (Wix Preview)</title>
+  <style>
+    :root {
+      --bg: #080a11;
+      --surface: #111524;
+      --surface-2: #191f34;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: rgba(255, 255, 255, 0.1);
+      --violet: #8b5cf6;
+      --crimson: #ef4444;
+      --emerald: #10b981;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { width: min(1160px, 92%); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(8, 10, 17, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; height: 66px; }
+    .brand { font-weight: 900; font-size: 1.15rem; letter-spacing: 0.1em; }
+    .brand span { color: var(--violet); }
+    .nav-links { display: flex; gap: 1.4rem; font-size: 0.88rem; font-weight: 700; }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover { color: #fff; }
+    .hero {
+      position: relative;
+      min-height: 410px;
+      display: flex; align-items: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; filter: brightness(0.42) saturate(1.15);
+    }
+    .hero-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(95deg, rgba(8,10,17,0.95) 22%, rgba(8,10,17,0.55) 65%, rgba(139,92,246,0.22));
+    }
+    .hero-inner { position: relative; padding: 4rem 0; }
+    .kicker {
+      display: inline-block; font-size: 0.74rem; font-weight: 800;
+      letter-spacing: 0.14em; color: var(--violet); margin-bottom: 0.75rem;
+    }
+    h1 {
+      margin: 0 0 1rem; font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 900; line-height: 1.02;
+    }
+    .grad {
+      background: linear-gradient(90deg, #a78bfa, #ef4444);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero p { max-width: 56ch; color: #d1d5db; margin: 0 0 1.6rem; }
+    .btn {
+      display: inline-block; padding: 0.75rem 1.4rem; border-radius: 10px;
+      font-weight: 800; font-size: 0.88rem; border: none; cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--violet), var(--crimson));
+      color: #fff;
+      box-shadow: 0 10px 26px rgba(139, 92, 246, 0.35);
+    }
+    .section { padding: 3.4rem 0; border-top: 1px solid var(--border); }
+    .section h2 { margin: 0 0 0.4rem; font-size: 1.9rem; font-weight: 900; }
+    .sub { color: var(--muted); margin: 0 0 1.8rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: var(--violet); }
+    .card img { width: 100%; height: 205px; object-fit: cover; display: block; }
+    .card-body { padding: 1.25rem; }
+    .tag {
+      font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em;
+      color: var(--emerald); text-transform: uppercase;
+    }
+    .card h3 { margin: 0.35rem 0 0.45rem; }
+    .card p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+    .calc-box {
+      display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.5rem;
+      background: var(--surface); border: 1px solid rgba(139,92,246,0.4);
+      border-radius: var(--radius); padding: 1.7rem; align-items: center;
+    }
+    .calc-inputs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
+    label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-bottom: 0.3rem; }
+    input, select {
+      width: 100%; padding: 0.65rem 0.8rem; border-radius: 10px;
+      background: var(--bg); border: 1px solid var(--border); color: #fff; font: inherit;
+    }
+    .calc-out {
+      background: var(--surface-2); border-radius: 12px; padding: 1.35rem;
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; text-align: center;
+    }
+    .calc-out strong { display: block; font-size: 1.85rem; color: #a78bfa; }
+    .calc-out span { font-size: 0.78rem; color: var(--muted); }
+    .matrix {
+      width: 100%; border-collapse: collapse; background: var(--surface);
+      border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border);
+    }
+    th, td { text-align: left; padding: 0.85rem 1rem; border-bottom: 1px solid var(--border); }
+    th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); background: var(--surface-2); }
+    form.submit-form {
+      max-width: 640px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.6rem; display: grid; gap: 0.9rem;
+    }
+    .status { color: var(--emerald); font-size: 0.88rem; min-height: 1.1em; }
+    footer {
+      border-top: 1px solid var(--border); padding: 1.4rem 0;
+      color: var(--muted); font-size: 0.84rem;
+    }
+    .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; }
+    .banner-note {
+      background: rgba(139,92,246,0.16); color: #ddd6fe;
+      text-align: center; padding: 0.42rem 1rem; font-size: 0.78rem; font-weight: 700;
+    }
+    @media (max-width: 860px) {
+      .grid-3, .calc-box { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="banner-note">Preview Mockup for Website-2 (AimForge) — Mirror this exact layout inside Wix (see WIX_BLUEPRINT.md)</div>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">AIM<span>FORGE</span></div>
+      <nav class="nav-links">
+        <a href="#guides">Gear Guides</a>
+        <a href="#edpi">eDPI Calculator</a>
+        <a href="#matrix">Pad Matrix</a>
+        <a href="#submit">Submit Setup</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <img src="assets/hero-gaming.jpg" alt="Pro gaming desk mat and RGB setup" />
+    <div class="hero-scrim"></div>
+    <div class="container hero-inner">
+      <span class="kicker">WEBSITE-2 // DRAG &amp; DROP GAMING HUB (WIX)</span>
+      <h1>TUNE YOUR AIM.<br /><span class="grad">MASTER YOUR GEAR.</span></h1>
+      <p>Your esports guide to ultralight mice, mousepad glide surfaces, Rapid Trigger keyboards, and competitive sensitivity tuning — curated by <strong>Bhajan Krishna L (CB.PS.I5DAS23118)</strong>.</p>
+      <a href="#edpi" class="btn btn-primary">Try eDPI Calculator →</a>
+    </div>
+  </section>
+
+  <section id="guides" class="section container">
+    <h2>Core Gear Guides</h2>
+    <p class="sub">Real hardware photography ready to drop straight into your Wix editor.</p>
+    <div class="grid-3">
+      <article class="card">
+        <img src="assets/mouse-card.jpg" alt="Gaming mouse with green LED" />
+        <div class="card-body">
+          <span class="tag">Mice Guide</span>
+          <h3>Weight, Shape &amp; Polling</h3>
+          <p>Why 53g–60g wireless mice and 4K–8K Hz polling reduce hand fatigue and sharpen micro-flicks in ranked FPS.</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="assets/pad-card.jpg" alt="Black cloth mousepad with ultralight mouse and mechanical keyboard" />
+        <div class="card-body">
+          <span class="tag">Mousepad Guide</span>
+          <h3>Control vs. Speed Surface</h3>
+          <p>Pick Poron control pads (Artisan Zero, Saturn Pro) for crisp stops, or hard/glass pads for effortless tracking.</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="assets/kb-card.jpg" alt="Neon RGB mechanical keyboard closeup" />
+        <div class="card-body">
+          <span class="tag">Keyboard Guide</span>
+          <h3>Rapid Trigger Switches</h3>
+          <p>Hall-effect magnetic keyboards reset actuation in 0.1mm — giving tighter counter-strafes than standard mechanical switches.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="edpi" class="section container">
+    <h2>Interactive eDPI Calculator</h2>
+    <p class="sub">Find your effective DPI and approximate 360° turn distance instantly.</p>
+    <div class="calc-box">
+      <div class="calc-inputs">
+        <div>
+          <label for="dpi">Mouse DPI</label>
+          <input id="dpi" type="number" min="100" max="32000" value="800" />
+        </div>
+        <div>
+          <label for="sens">In-Game Sens</label>
+          <input id="sens" type="number" step="0.01" min="0.05" max="10" value="0.34" />
+        </div>
+        <div style="grid-column: 1 / -1;">
+          <label for="game">Game Yaw Profile</label>
+          <select id="game">
+            <option value="0.07">Tac FPS (0.07 yaw)</option>
+            <option value="0.022">Source / CS2 (0.022 yaw)</option>
+            <option value="0.0066">Overwatch 2 (0.0066 yaw)</option>
+          </select>
+        </div>
+      </div>
+      <div class="calc-out">
+        <div>
+          <strong id="edpi-val">272</strong>
+          <span>eDPI</span>
+        </div>
+        <div>
+          <strong id="cm360-val">48.0 cm</strong>
+          <span>cm / 360°</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="matrix" class="section container">
+    <h2>Mousepad Surface Matrix</h2>
+    <p class="sub">Quick reference chart matching playstyle to pad speed.</p>
+    <table class="matrix">
+      <thead>
+        <tr>
+          <th>Pad Type</th>
+          <th>Example Models</th>
+          <th>Static Friction</th>
+          <th>Best Playstyle</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Control Cloth</strong></td>
+          <td>Artisan FX Zero, LGG Saturn Pro</td>
+          <td>Medium-High</td>
+          <td>Tactical FPS, crisp head-level holds</td>
+        </tr>
+        <tr>
+          <td><strong>Heavy Desk Mat</strong></td>
+          <td>SteelSeries QcK Heavy XXL</td>
+          <td>Medium</td>
+          <td>All-round gaming + full desk cushion</td>
+        </tr>
+        <tr>
+          <td><strong>Ultra Speed / Glass</strong></td>
+          <td>Wallhack SP-004</td>
+          <td>Very Low</td>
+          <td>Fast tracking &amp; arena shooters</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="submit" class="section container">
+    <h2>Submit Your Setup</h2>
+    <p class="sub">Mirror this form using <strong>Wix Forms</strong> when publishing.</p>
+    <form class="submit-form" id="setup-form">
+      <div>
+        <label for="gt">Name / Gamertag</label>
+        <input id="gt" type="text" placeholder="e.g., Bhajan" required />
+      </div>
+      <div>
+        <label for="gear">Mouse • Pad • Keyboard</label>
+        <input id="gear" type="text" placeholder="Superlight 2 • Artisan Zero • Wooting 60HE+" required />
+      </div>
+      <button type="submit" class="btn btn-primary" style="justify-self: start;">Submit Setup</button>
+      <div id="f-status" class="status"></div>
+    </form>
+  </section>
+
+  <footer>
+    <div class="container foot-row">
+      <span><strong>AimForge</strong> • Bhajan Krishna L • CB.PS.I5DAS23118</span>
+      <span>Built as Website-2 (Drag-and-Drop Gaming Hub)</span>
+    </div>
+  </footer>
+
+  <script>
+    const dpiEl = document.getElementById("dpi");
+    const sensEl = document.getElementById("sens");
+    const gameEl = document.getElementById("game");
+    const edpiOut = document.getElementById("edpi-val");
+    const cmOut = document.getElementById("cm360-val");
+
+    function updateCalc() {
+      const dpi = Math.max(1, Number(dpiEl.value) || 800);
+      const sens = Math.max(0.01, Number(sensEl.value) || 0.34);
+      const yaw = Number(gameEl.value);
+      const edpi = dpi * sens;
+      const cm360 = (360 / (edpi * yaw)) * 2.54;
+      edpiOut.textContent = Math.round(edpi).toLocaleString();
+      cmOut.textContent = `${cm360.toFixed(1)} cm`;
+    }
+    [dpiEl, sensEl, gameEl].forEach((el) => el.addEventListener("input", updateCalc));
+    updateCalc();
+
+    document.getElementById("setup-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      document.getElementById("f-status").textContent = "Setup logged! (Demo preview — connect Wix Forms when publishing.)";
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
